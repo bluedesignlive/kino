@@ -6,6 +6,8 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_AUTOMOC ON)
 set(CMAKE_AUTORCC ON)
 
+include(GNUInstallDirs)
+
 find_package(Qt6 6.5 REQUIRED COMPONENTS Quick Qml OpenGL Sql)
 find_package(PkgConfig REQUIRED)
 pkg_check_modules(MPV REQUIRED IMPORTED_TARGET mpv)
@@ -19,23 +21,16 @@ add_executable(kino
     resources.qrc
 )
 
-target_include_directories(kino PRIVATE
-    ${CMAKE_CURRENT_SOURCE_DIR}/src
-)
+target_include_directories(kino PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
 
 target_compile_definitions(kino PRIVATE
     CHI_QML_PATH="${CMAKE_CURRENT_SOURCE_DIR}/../../qml"
 )
 
 target_link_libraries(kino PRIVATE
-    Qt6::Quick
-    Qt6::Qml
-    Qt6::OpenGL
-    Qt6::Sql
-    PkgConfig::MPV
+    Qt6::Quick Qt6::Qml Qt6::OpenGL Qt6::Sql PkgConfig::MPV
 )
 
-# Install targets
-install(TARGETS kino RUNTIME DESTINATION bin)
-install(FILES resources/kino.desktop DESTINATION share/applications)
-install(FILES resources/kino.svg DESTINATION share/icons/hicolor/scalable/apps)
+install(TARGETS kino RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
+install(FILES resources/kino.desktop DESTINATION ${CMAKE_INSTALL_DATADIR}/applications)
+install(FILES resources/kino.svg DESTINATION ${CMAKE_INSTALL_DATADIR}/icons/hicolor/scalable/apps)

@@ -159,7 +159,9 @@ QQuickFramebufferObject::Renderer *MpvObject::createRenderer() const
     if (!m_mpv) return nullptr;
     window()->setPersistentGraphics(true);
     window()->setPersistentSceneGraph(true);
-    return new MpvRenderer(const_cast<MpvObject *>(this));
+    auto *r = new MpvRenderer(const_cast<MpvObject *>(this));
+    QMetaObject::invokeMethod(const_cast<MpvObject *>(this), "renderReady", Qt::QueuedConnection);
+    return r;
 }
 
 // ── Playback commands ────────────────────────────────────

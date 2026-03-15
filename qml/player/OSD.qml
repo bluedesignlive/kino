@@ -5,6 +5,7 @@ Item {
     id: root
 
     function show(icon, text, subtext) {
+        volBar.visible = false
         osdIcon.text = icon || ""
         osdText.text = text || ""
         osdSub.text = subtext || ""
@@ -20,7 +21,7 @@ Item {
         osdText.text = muted ? "Muted" : Math.round(vol) + "%"
         osdSub.visible = false
         volBar.visible = !muted
-        volBar.value = vol / 100
+        volBar.value = Math.max(0, Math.min(1, vol / 100))
         container.opacity = 1
         container.scale = 1
         hideTimer.restart()
@@ -37,8 +38,8 @@ Item {
         anchors.bottom: parent.bottom
         anchors.bottomMargin: 140
 
-        width: osdRow.implicitWidth + 32
-        height: osdCol.implicitHeight + 24
+        width: contentCol.width + 32
+        height: contentCol.height + 20
         radius: 12
         color: Qt.rgba(0, 0, 0, 0.75)
         opacity: 0; scale: 0.95
@@ -48,23 +49,29 @@ Item {
         Behavior on scale { NumberAnimation { duration: 200; easing.type: Easing.OutCubic } }
 
         Column {
-            id: osdCol
-            anchors.centerIn: parent; spacing: 4
+            id: contentCol
+            anchors.centerIn: parent
+            spacing: 6
+            width: Math.max(osdRow.width, volBar.visible ? 120 : 0, osdSub.visible ? osdSub.implicitWidth : 0)
 
             Row {
-                id: osdRow; spacing: 10; anchors.horizontalCenter: parent.horizontalCenter
-                Text { id: osdIcon; font.family: ChiTheme.iconFamily; font.pixelSize: 22; color: "#FFFFFF"; anchors.verticalCenter: parent.verticalCenter }
-                Text { id: osdText; font.family: "Roboto"; font.pixelSize: 15; font.weight: Font.Medium; color: "#FFFFFF"; anchors.verticalCenter: parent.verticalCenter }
+                id: osdRow; spacing: 8; anchors.horizontalCenter: parent.horizontalCenter
+                Text { id: osdIcon; font.family: ChiTheme.iconFamily; font.pixelSize: 20; color: "#FFFFFF"; anchors.verticalCenter: parent.verticalCenter }
+                Text { id: osdText; font.family: "Roboto"; font.pixelSize: 14; font.weight: Font.Medium; color: "#FFFFFF"; anchors.verticalCenter: parent.verticalCenter }
             }
 
-            Text { id: osdSub; font.family: "Roboto"; font.pixelSize: 12; color: Qt.rgba(1,1,1,0.7); anchors.horizontalCenter: parent.horizontalCenter; visible: false }
+            Text {
+                id: osdSub; font.family: "Roboto"; font.pixelSize: 12; color: Qt.rgba(1,1,1,0.6)
+                anchors.horizontalCenter: parent.horizontalCenter; visible: false
+            }
 
-            // Volume bar
             Item {
-                id: volBar; visible: false; width: 160; height: 4; anchors.horizontalCenter: parent.horizontalCenter
+                id: volBar; visible: false
+                width: 120; height: 4
+                anchors.horizontalCenter: parent.horizontalCenter
                 property real value: 0
-                Rectangle { anchors.fill: parent; radius: 2; color: Qt.rgba(1,1,1,0.2) }
-                Rectangle { width: parent.width * volBar.value; height: parent.height; radius: 2; color: ChiTheme.colors.primary }
+                Rectangle { width: parent.width; height: parent.height; radius: 2; color: Qt.rgba(1,1,1,0.2) }
+                Rectangle { width: Math.max(0, parent.width * volBar.value); height: parent.height; radius: 2; color: ChiTheme.colors.primary }
             }
         }
     }

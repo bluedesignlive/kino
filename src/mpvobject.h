@@ -96,6 +96,7 @@ signals:
     void subtitleDelayChanged();
     void chaptersChanged();
     void currentChapterChanged();
+    void renderReady();
     void fileLoaded();
     void fileEnded();
 
