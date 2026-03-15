@@ -1,0 +1,49 @@
+KINO PROGRESS
+=============
+
+[x] Project scaffolding — CMakeLists, main.cpp, resources.qrc, install.sh
+[x] Basic window — ChiApplicationWindow, black bg, welcome placeholder
+[x] MpvObject C++ — libmpv wrapper, OpenGL FBO rendering, thread-safe
+[x] Drag-and-drop file to play
+[x] Playback properties — position, duration, playing, volume, muted, speed, mediaTitle
+[x] Seek — absolute + relative, click + drag on seek bar
+[x] Volume — slider + mute toggle + dynamic icon + scroll wheel ±2%
+[x] Controls overlay — auto-hide 3s, slide+fade animation, stays on pause
+[x] Fullscreen — F key, double-click, Escape exit, toolbar hides
+[x] Speed control — [ ] keys, Backspace reset, speed badge in controls
+[x] Context menu — right-click with play/pause, fullscreen, speed, open file
+[x] Ctrl+O file dialog — works from welcome + playback
+[x] Media title — from mpv metadata, shown in window title
+[x] Audio tracks — full metadata, language names, codec + channels
+[x] Subtitle tracks — full metadata, language, codec, ext/default flags
+[x] Track panel — text eliding, proper layout
+[x] Chapter support — markers on seek bar, C/Shift+C nav, title in controls
+[x] Language codes — ISO 639-1/2 → full names (60+ languages)
+[x] Codec display — human-readable names
+[x] Subtitle delay — Z/Shift+Z ±100ms with OSD
+[x] Frame stepping — . forward, , backward with OSD
+[x] Scroll wheel volume — ±2% with OSD
+[x] Resume playback — SQLite, save every 5s, restore on reopen
+[x] Cursor auto-hide — blank cursor when controls hidden (any mode)
+[x] Save on quit — position saved on close/file change
+[x] install.sh — Ninja preferred, auto-clean, clean/install/run flags
+[x] CLI file argument — kino file.mkv from terminal
+[x] OSD — on-screen display for seek, volume, speed, tracks, chapters
+[x] Desktop entry — .desktop file with full MIME associations
+[x] App icon — SVG with Material 3 purple gradient + play triangle
+[x] File associations — video/audio MIME types, "Open with Kino" in file managers
+[x] Desktop integration — update-desktop-database, icon cache, MIME database
+
+MVP COMPLETE ✓
+
+POST-MVP / TIER 2:
+[ ] Seek bar thumbnail previews
+[ ] Playlist panel
+[ ] Screenshots (Ctrl+S)
+[ ] Mini player / PiP
+[ ] Ambient mode
+[ ] Recent files on welcome screen
+[ ] Preferences window
+[ ] Media info dialog
+[ ] Screensaver inhibition (D-Bus)
+[ ] MPRIS integration

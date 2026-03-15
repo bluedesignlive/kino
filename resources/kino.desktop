@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Kino
+GenericName=Video Player
+Comment=Modern video player
+Exec=kino %F
+Icon=kino
+Terminal=false
+Categories=AudioVideo;Video;Player;Qt;
+Keywords=video;player;media;movie;mkv;mp4;
+StartupWMClass=kino
+MimeType=video/x-matroska;video/mp4;video/x-msvideo;video/webm;video/ogg;video/mpeg;video/quicktime;video/x-flv;video/3gpp;video/x-ms-wmv;video/mp2t;audio/mpeg;audio/flac;audio/ogg;audio/x-wav;audio/mp4;audio/aac;audio/opus;audio/x-vorbis+ogg;

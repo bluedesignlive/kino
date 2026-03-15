@@ -1,0 +1,9 @@
+<RCC>
+    <qresource prefix="/">
+        <file>qml/main.qml</file>
+        <file>qml/player/ControlsOverlay.qml</file>
+        <file>qml/player/PlayerContextMenu.qml</file>
+        <file>qml/player/TrackPanel.qml</file>
+        <file>qml/player/OSD.qml</file>
+    </qresource>
+</RCC>
